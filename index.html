@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Vertical Timeline of Western Philosophy</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display (headings), Lora (editorial serif), Inter (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            serif: ['"Lora"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            parchment: '#faf8f5',
+            ink: '#1f2421',
+            ancient: { DEFAULT: '#9a3412', light: '#ffedd5', border: '#ea580c' },
+            medieval: { DEFAULT: '#581c87', light: '#f3e8ff', border: '#9333ea' },
+            modern: { DEFAULT: '#1e3a8a', light: '#dbeafe', border: '#2563eb' },
+            contemporary: { DEFAULT: '#065f46', light: '#d1fae5', border: '#059669' },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #faf8f5;
+      color: #1f2421;
+      background-image: radial-gradient(#e7e2d9 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+    }
+
+    /* Central timeline spine */
+    .timeline-spine::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 20px;
+      width: 3px;
+      background: linear-gradient(
+        to bottom,
+        #ea580c 0%,
+        #ea580c 25%,
+        #9333ea 25%,
+        #9333ea 45%,
+        #2563eb 45%,
+        #2563eb 78%,
+        #059669 78%,
+        #059669 100%
+      );
+      border-radius: 999px;
+      opacity: 0.35;
+    }
+
+    @media (min-width: 768px) {
+      .timeline-spine::before {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Card hover lift */
+    .timeline-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .timeline-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -8px rgba(31, 36, 33, 0.12);
+    }
+
+    /* Modal animation */
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .modal-animate {
+      animation: modalFadeIn 0.22s ease-out forwards;
+    }
+
+    /* Hide scrollbar on filter pill strip for mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-200 selection:text-ink">
+
+  <!-- Header / Hero -->
+  <header class="relative overflow-hidden border-b border-stone-200/80 bg-[#f6f2eb]">
+    <div class="mx-auto max-w-5xl px-5 py-14 text-center sm:py-20">
+      <p class="mb-3 font-sans text-xs font-semibold uppercase tracking-[0.22em] text-stone-500">
+        From Thales to Contemporary Thought
+      </p>
+      <h1 class="font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl md:text-6xl">
+        Timeline of Western Philosophy
+      </h1>
+      <p class="mx-auto mt-5 max-w-2xl font-serif text-base leading-relaxed text-stone-600 sm:text-lg">
+        An interactive, top-to-bottom journey through 2,600 years of human inquiry—set alongside
+        the historical upheavals, religious movements, scientific breakthroughs, universities,
+        and iconic figures that shaped the modern mind.
+      </p>
+      <p class="mt-4 text-xs font-medium text-stone-500">
+        Click any card on the timeline to explore core ideas, historical connections, and authoritative sources.
+      </p>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation & Filter Bar -->
+  <nav class="sticky top-0 z-30 border-b border-stone-200/90 bg-[#faf8f5]/95 backdrop-blur-md shadow-sm">
+    <div class="mx-auto max-w-6xl px-4 py-3">
+      <!-- Row 1: Era Jump Links -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-stone-200/70">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <span class="mr-1 text-[11px] font-semibold uppercase tracking-wider text-stone-400">Jump to:</span>
+          <a href="#era-ancient" class="rounded-full bg-orange-100/80 px-3 py-1 text-xs font-semibold text-orange-900 hover:bg-orange-200/80 transition">Ancient</a>
+          <a href="#era-medieval" class="rounded-full bg-purple-100/80 px-3 py-1 text-xs font-semibold text-purple-900 hover:bg-purple-200/80 transition">Medieval</a>
+          <a href="#era-modern" class="rounded-full bg-blue-100/80 px-3 py-1 text-xs font-semibold text-blue-900 hover:bg-blue-200/80 transition">Modern</a>
+          <a href="#era-contemporary" class="rounded-full bg-emerald-100/80 px-3 py-1 text-xs font-semibold text-emerald-900 hover:bg-emerald-200/80 transition">Contemporary</a>
+        </div>
+        <div class="hidden sm:block text-xs font-medium text-stone-500" id="visible-count">
+          Showing all entries
+        </div>
+      </div>
+
+      <!-- Row 2: Category Filters / Legend -->
+      <div class="mt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="filter-bar">
+        <span class="mr-1 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-stone-400">Filter:</span>
+        <button data-filter="all" class="filter-btn active shrink-0 rounded-full border border-stone-800 bg-stone-800 px-3 py-1 text-xs font-medium text-white transition">
+          All
+        </button>
+        <button data-filter="philosopher" class="filter-btn shrink-0 rounded-full border border-stone-300 bg-white px-3 py-1 text-xs font-medium text-stone-700 hover:bg-stone-100 transition flex items-center gap-1.5">
+          <span class="h-2 w-2 rounded-full bg-amber-600"></span> Philosophers
+        </button>
+        <button data-filter="history" class="filter-btn shrink-0 rounded-full border border-stone-300 bg-white px-3 py-1 text-xs font-medium text-stone-700 hover:bg-stone-100 transition flex items-center gap-1.5">
+          <span class="h-2 w-2 rounded-full bg-rose-600"></span> Historical Shifts
+        </button>
+        <button data-filter="religion" class="filter-btn shrink-0 rounded-full border border-stone-300 bg-white px-3 py-1 text-xs font-medium text-stone-700 hover:bg-stone-100 transition flex items-center gap-1.5">
+          <span class="h-2 w-2 rounded-full bg-purple-600"></span> Religion &amp; Eastern
+        </button>
+        <button data-filter="science" class="filter-btn shrink-0 rounded-full border border-stone-300 bg-white px-3 py-1 text-xs font-medium text-stone-700 hover:bg-stone-100 transition flex items-center gap-1.5">
+          <span class="h-2 w-2 rounded-full bg-sky-600"></span> Science &amp; Universities
+        </button>
+        <button data-filter="figure" class="filter-btn shrink-0 rounded-full border border-stone-300 bg-white px-3 py-1 text-xs font-medium text-stone-700 hover:bg-stone-100 transition flex items-center gap-1.5">
+          <span class="h-2 w-2 rounded-full bg-teal-600"></span> Non-Philosophical Figures
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Timeline Container -->
+  <main class="mx-auto max-w-6xl px-4 py-10 sm:py-14">
+    <div id="timeline-root" class="timeline-spine relative">
+      <!-- Populated dynamically via JavaScript -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 bg-[#f6f2eb] py-10 text-center">
+    <div class="mx-auto max-w-4xl px-4">
+      <p class="font-display text-lg font-semibold text-ink">Western Philosophy Timeline</p>
+      <p class="mt-2 font-serif text-sm text-stone-600">
+        Curated for clarity and historical orientation. Authoritative references link directly to the
+        Stanford Encyclopedia of Philosophy, Internet Encyclopedia of Philosophy, and Encyclopaedia Britannica.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactive Modal Overlay -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-panel" class="modal-animate relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-stone-200 bg-[#faf8f5] p-6 shadow-2xl sm:p-8">
+      <!-- Close Button -->
+      <button id="modal-close" aria-label="Close popup" class="absolute right-4 top-4 rounded-full p-2 text-stone-500 hover:bg-stone-200/70 hover:text-ink transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Dynamic Modal Body -->
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    // Era metadata
+    const ERAS = [
+      {
+        id: 'ancient',
+        title: 'Ancient Philosophy',
+        dates: 'c. 600 BCE – 500 CE',
+        subtitle: 'From mythological explanations to rational inquiry into nature, virtue, and the ideal society.',
+        badgeClass: 'bg-orange-100 text-orange-900 border-orange-300',
+        headerBg: 'bg-gradient-to-r from-orange-950 via-orange-900 to-amber-900',
+        dotColor: 'bg-orange-600',
+      },
+      {
+        id: 'medieval',
+        title: 'Medieval Philosophy',
+        dates: 'c. 500 – 1500 CE',
+        subtitle: 'The synthesis of classical Greek thought with Christian, Islamic, and Jewish theology, and the birth of the university.',
+        badgeClass: 'bg-purple-100 text-purple-900 border-purple-300',
+        headerBg: 'bg-gradient-to-r from-purple-950 via-purple-900 to-fuchsia-900',
+        dotColor: 'bg-purple-600',
+      },
+      {
+        id: 'modern',
+        title: 'Modern Philosophy',
+        dates: 'c. 1500 – 1900 CE',
+        subtitle: 'The turn toward the human subject, scientific empiricism, rationalism, political liberty, and industrial transformation.',
+        badgeClass: 'bg-blue-100 text-blue-900 border-blue-300',
+        headerBg: 'bg-gradient-to-r from-slate-900 via-blue-950 to-blue-900',
+        dotColor: 'bg-blue-600',
+      },
+      {
+        id: 'contemporary',
+        title: 'Contemporary Philosophy',
+        dates: 'c. 1900 CE – Present',
+        subtitle: 'Language, lived experience, existential freedom, social justice, and power in an age of science and digital networks.',
+        badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+        headerBg: 'bg-gradient-to-r from-emerald-950 via-teal-950 to-emerald-900',
+        dotColor: 'bg-emerald-600',
+      },
+    ];
+
+    // Category styling metadata
+    const CATEGORIES = {
+      philosopher: { label: 'Philosopher', dot: 'bg-amber-600', pill: 'bg-amber-100 text-amber-900 border-amber-200', border: 'border-amber-200/80' },
+      history: { label: 'Historical Shift', dot: 'bg-rose-600', pill: 'bg-rose-100 text-rose-900 border-rose-200', border: 'border-rose-200/80' },
+      religion: { label: 'Religion & Eastern', dot: 'bg-purple-600', pill: 'bg-purple-100 text-purple-900 border-purple-200', border: 'border-purple-200/80' },
+      science: { label: 'Science & University', dot: 'bg-sky-600', pill: 'bg-sky-100 text-sky-900 border-sky-200', border: 'border-sky-200/80' },
+      figure: { label: 'Non-Philosophical Figure', dot: 'bg-teal-600', pill: 'bg-teal-100 text-teal-900 border-teal-200', border: 'border-teal-200/80' },
+    };
+
+    // Comprehensive Timeline Data (chronological order)
+    const TIMELINE_DATA = [
+      // ==================== ANCIENT ====================
+      {
+        era: 'ancient', category: 'philosopher', name: 'Thales of Miletus', dates: 'c. 624 – 546 BCE',
+        summary: 'Often hailed as the first Western philosopher; sought natural rather than mythological explanations for the cosmos.',
+        ideas: 'Proposed that water is the fundamental principle (archê) of all things and sought rational, observable causes for natural phenomena such as earthquakes.',
+        builtOn: 'Broke decisively from the mythological poetry of Homer and Hesiod, replacing divine caprice with natural inquiry.',
+        influence: 'Launched the Pre-Socratic tradition of natural philosophy, laying the conceptual groundwork for both Western metaphysics and empirical science.',
+        sourceLabel: 'Internet Encyclopedia of Philosophy – Thales',
+        sourceUrl: 'https://iep.utm.edu/thales/'
+      },
+      {
+        era: 'ancient', category: 'religion', name: 'Siddhartha Gautama (Buddha)', dates: 'c. 563 – 483 BCE',
+        summary: 'Founder of Buddhism; taught the Four Noble Truths and the Eightfold Path to liberation from suffering.',
+        significance: 'In India, the Buddha offered a deeply analytical philosophy of mind, impermanence (anicca), and non-self (anatman) alongside ethical compassion.',
+        connection: 'Later encountered the West through Hellenistic kingdoms, Schopenhauer, Nietzsche, and contemporary philosophy of mind and mindfulness.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Buddha',
+        sourceUrl: 'https://plato.stanford.edu/entries/buddha/'
+      },
+      {
+        era: 'ancient', category: 'religion', name: 'Confucius & Laozi', dates: 'c. 551 – 479 BCE (trad.)',
+        summary: 'Foundational Eastern sages of Confucianism and Daoism, emphasizing harmony, virtue, and the Way (Dao).',
+        significance: 'Confucius stressed filial piety, ritual, and moral governance; Laozi (traditional author of the Dao De Jing) emphasized effortless action (wu wei) and harmony with nature.',
+        connection: 'Enlightenment thinkers like Leibniz and Voltaire admired Chinese governance and ethics, shaping early Western comparative philosophy.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Confucius',
+        sourceUrl: 'https://plato.stanford.edu/entries/confucius/'
+      },
+      {
+        era: 'ancient', category: 'philosopher', name: 'Heraclitus of Ephesus', dates: 'c. 535 – 475 BCE',
+        summary: 'The philosopher of constant change ("everything flows") and the hidden rational order (Logos).',
+        ideas: 'Maintained that reality is defined by perpetual flux and the unity of opposites, governed by an underlying rational principle called the Logos.',
+        builtOn: 'Contrasted with Milesian attempts to find a single static substance like water or air, arguing that fire and change best symbolize reality.',
+        influence: 'Profoundly shaped Plato’s theory of the changing physical world, Stoic cosmology, Hegel’s dialectic, and Nietzsche’s philosophy of becoming.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Heraclitus',
+        sourceUrl: 'https://plato.stanford.edu/entries/heraclitus/'
+      },
+      {
+        era: 'ancient', category: 'philosopher', name: 'Parmenides of Elea', dates: 'c. 515 – 450 BCE',
+        summary: 'Argued that true reality is unchanging, eternal, and one—and that change is an illusion of the senses.',
+        ideas: 'Used strict deductive logic to claim that "what is, is" and "what is not, cannot be," concluding that motion, plurality, and change are logically impossible.',
+        builtOn: 'Directly opposed Heraclitus’s doctrine of flux and challenged commonsense reliance on sensory perception.',
+        influence: 'Spurred Plato to invent his Theory of Forms (eternal truths behind changing appearances) and founded Western deductive metaphysics.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Parmenides',
+        sourceUrl: 'https://plato.stanford.edu/entries/parmenides/'
+      },
+      {
+        era: 'ancient', category: 'philosopher', name: 'Socrates', dates: 'c. 470 – 399 BCE',
+        summary: 'Shifted philosophy from nature to ethics and human life; famed for the Socratic Method of questioning.',
+        ideas: 'Insisted "the unexamined life is not worth living." Claimed wisdom begins in knowing what you do not know, pursuing definitions of justice, courage, and virtue.',
+        builtOn: 'Turned away from Pre-Socratic cosmology and challenged the Sophists, who taught rhetoric for winning arguments rather than seeking objective truth.',
+        influence: 'Through his student Plato and Xenophon, he became the archetype of the philosopher-martyr and inspired all subsequent Western ethics and critical thinking.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Socrates',
+        sourceUrl: 'https://plato.stanford.edu/entries/socrates/'
+      },
+      {
+        era: 'ancient', category: 'philosopher', name: 'Plato', dates: 'c. 428 – 348 BCE',
+        summary: 'Student of Socrates and founder of the Academy; authored dialogues on the Forms, the soul, and the Republic.',
+        ideas: 'Proposed the Theory of Forms—eternal, perfect blueprints (like Justice and Beauty) beyond the physical world. Advocated rule by philosopher-kings in the Republic.',
+        builtOn: 'Synthesized Heraclitus (the physical world changes) with Parmenides (true reality is eternal), while immortalizing Socrates’ ethical inquiries.',
+        influence: 'Alfred North Whitehead famously called Western philosophy "a series of footnotes to Plato." Deeply shaped Christian theology, rationalism, and political theory.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Plato',
+        sourceUrl: 'https://plato.stanford.edu/entries/plato/'
+      },
+      {
+        era: 'ancient', category: 'science', name: "Plato's Academy & Aristotle's Lyceum", dates: '387 BCE & 335 BCE',
+        summary: 'The prototype institutions of higher learning in classical Athens.',
+        significance: 'Plato’s Academy emphasized mathematics and dialectics, while Aristotle’s Lyceum gathered empirical observations in biology, politics, and ethics.',
+        connection: 'Established the model of collaborative scholarly communities that inspired medieval universities and modern research institutions.',
+        sourceLabel: 'Encyclopaedia Britannica – Academy',
+        sourceUrl: 'https://www.britannica.com/topic/Academy-ancient-academy-Athens-Greece'
+      },
+      {
+        era: 'ancient', category: 'philosopher', name: 'Aristotle', dates: '384 – 322 BCE',
+        summary: 'Student of Plato; systematized logic, ethics, biology, metaphysics, and political science.',
+        ideas: 'Rejected Plato’s separate realm of Forms, arguing forms exist inside physical things. Developed formal syllogistic logic and Virtue Ethics centered on eudaimonia (flourishing) and the Golden Mean.',
+        builtOn: 'Critiqued Plato’s idealism by grounding knowledge in empirical observation and systematic categorization.',
+        influence: 'Dominated medieval Islamic and Christian Scholasticism ("The Philosopher"), and his logic and ethics remain foundational today.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Aristotle',
+        sourceUrl: 'https://plato.stanford.edu/entries/aristotle/'
+      },
+      {
+        era: 'ancient', category: 'figure', name: 'Alexander the Great', dates: '356 – 323 BCE',
+        summary: 'Tutored by Aristotle; created an empire stretching from Greece to Egypt and India.',
+        significance: 'His conquests spread Greek language, art, and philosophy across the Mediterranean and Near East, launching the Hellenistic Age.',
+        connection: 'Created the cosmopolitan world in which Stoicism, Epicureanism, and later early Christianity emerged.',
+        sourceLabel: 'Encyclopaedia Britannica – Alexander the Great',
+        sourceUrl: 'https://www.britannica.com/biography/Alexander-the-Great'
+      },
+      {
+        era: 'ancient', category: 'philosopher', name: 'Epicurus', dates: '341 – 270 BCE',
+        summary: 'Taught that the good life consists of modest pleasure, friendship, and freedom from fear and pain.',
+        ideas: 'Promoted atomism (a material universe without divine intervention) and defined happiness as ataraxia (tranquility) and aponia (absence of bodily pain).',
+        builtOn: 'Drew on Democritus’s atomism and opposed Plato’s and Aristotle’s emphasis on active political life and immortal souls.',
+        influence: 'Influenced Lucretius, modern empiricism, Enlightenment materialism, and utilitarianism (Bentham and Mill).',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Epicurus',
+        sourceUrl: 'https://plato.stanford.edu/entries/epicurus/'
+      },
+      {
+        era: 'ancient', category: 'philosopher', name: 'Zeno of Citium (Stoicism)', dates: 'c. 334 – 262 BCE',
+        summary: 'Founder of Stoicism; taught virtue is the sole good and inner peace comes from aligning with reason.',
+        ideas: 'Argued that we cannot control external events, only our judgments and responses. Advocated living in harmony with nature (Logos) and embracing cosmopolitan brotherhood.',
+        builtOn: 'Combined Cynic austerity with Heraclitean Logos and Socratic moral strength.',
+        influence: 'Became the dominant philosophy of the Roman elite (Seneca, Epictetus, Marcus Aurelius) and directly influenced Spinoza, Kant, and modern cognitive behavioral therapy (CBT).',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Stoicism',
+        sourceUrl: 'https://plato.stanford.edu/entries/stoicism/'
+      },
+      {
+        era: 'ancient', category: 'science', name: "Euclid's Elements", dates: 'c. 300 BCE',
+        summary: 'The foundational textbook of geometry built on axioms and rigorous logical proofs.',
+        significance: 'Demonstrated how complex truths could be deduced step-by-step from a tiny set of self-evident axioms.',
+        connection: 'Became the gold standard of certainty for philosophers from Plato’s tradition to Descartes and Spinoza’s Ethics.',
+        sourceLabel: 'Encyclopaedia Britannica – Euclid',
+        sourceUrl: 'https://www.britannica.com/biography/Euclid-Greek-mathematician'
+      },
+      {
+        era: 'ancient', category: 'figure', name: 'Julius Caesar', dates: '100 – 44 BCE',
+        summary: 'Roman general and statesman whose rise marked the twilight of the Roman Republic.',
+        significance: 'His assassination in 44 BCE accelerated the transition from republican governance to imperial autocracy.',
+        connection: 'A key historical anchor for the political world addressed by Cicero, Stoic statesmen, and later Machiavelli.',
+        sourceLabel: 'Encyclopaedia Britannica – Julius Caesar',
+        sourceUrl: 'https://www.britannica.com/biography/Julius-Caesar-Roman-ruler'
+      },
+      {
+        era: 'ancient', category: 'history', name: 'Fall of the Roman Republic / Rise of Empire', dates: '27 BCE',
+        summary: 'Augustus established the Roman Empire, bringing stability (Pax Romana) at the cost of republican liberty.',
+        howEraInfluencedPhil: 'As citizens lost direct political agency, philosophy turned inward toward personal resilience, duty, and peace of mind—driving the rise of Stoicism and Epicureanism.',
+        howPhilInfluencedHist: 'Roman law incorporated Stoic concepts of natural law and universal human dignity, shaping Western legal traditions for millennia.',
+        sourceLabel: 'Encyclopaedia Britannica – Roman Empire',
+        sourceUrl: 'https://www.britannica.com/place/Roman-Empire'
+      },
+      {
+        era: 'ancient', category: 'religion', name: 'Jesus of Nazareth & Early Christianity', dates: 'c. 4 BCE – 30 CE',
+        summary: 'Central figure of Christianity; emphasized radical love, humility, forgiveness, and the Kingdom of God.',
+        significance: 'Transformed the moral landscape of the ancient Mediterranean by elevating compassion, the dignity of the poor, and universal brotherhood.',
+        connection: 'Early Church Fathers merged biblical faith with Greek philosophy (especially Platonism), creating the foundation of Western medieval thought.',
+        sourceLabel: 'Encyclopaedia Britannica – Jesus',
+        sourceUrl: 'https://www.britannica.com/biography/Jesus'
+      },
+      {
+        era: 'ancient', category: 'philosopher', name: 'Plotinus', dates: '204 – 270 CE',
+        summary: 'Founder of Neoplatonism; envisioned all reality emanating from the transcendent, ineffable "One."',
+        ideas: 'Described a hierarchy of being: the One, Intellect (Nous), Soul, and the material world, urging the soul to ascend back toward union with the One.',
+        builtOn: 'Reinterpreted and synthesized Plato’s metaphysics alongside Aristotelian and Stoic insights.',
+        influence: 'Profoundly shaped St. Augustine, medieval Christian mysticism, Islamic philosophy, and Renaissance humanism.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Plotinus',
+        sourceUrl: 'https://plato.stanford.edu/entries/plotinus/'
+      },
+      {
+        era: 'ancient', category: 'religion', name: 'Council of Nicaea', dates: '325 CE',
+        summary: 'First ecumenical council of the Christian Church; formulated the Nicene Creed.',
+        significance: 'Resolved early theological disputes about the divine nature of Christ using Greek philosophical vocabulary (such as ousia/substance).',
+        connection: 'Marked the formal partnership between Christian theology and imperial/philosophical structures in late antiquity.',
+        sourceLabel: 'Encyclopaedia Britannica – First Council of Nicaea',
+        sourceUrl: 'https://www.britannica.com/event/First-Council-of-Nicaea-325'
+      },
+      {
+        era: 'ancient', category: 'philosopher', name: 'St. Augustine of Hippo', dates: '354 – 430 CE',
+        summary: 'Bridged classical philosophy and Christianity; authored Confessions and The City of God.',
+        ideas: 'Argued that faith seeks understanding, explored the nature of time, memory, and free will, and framed history as a struggle between the "City of God" and the "Earthly City."',
+        builtOn: 'Deeply influenced by Neoplatonism (Plotinus), adapting Plato’s Forms into eternal ideas in the mind of God.',
+        influence: 'Defined Western Christian theology for a millennium, shaped the Reformation (Luther, Calvin), and anticipated Descartes’ "I think, therefore I am" with "Si fallor, sum" (If I am mistaken, I exist).',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Saint Augustine',
+        sourceUrl: 'https://plato.stanford.edu/entries/augustine/'
+      },
+      {
+        era: 'ancient', category: 'history', name: 'Fall of Western Rome', dates: '476 CE',
+        summary: 'The deposition of Romulus Augustulus signaled the collapse of Western Roman political authority.',
+        howEraInfluencedPhil: 'Political fragmentation shifted learning into Christian monasteries, preserving classical manuscripts while prioritizing theology over secular civic philosophy.',
+        howPhilInfluencedHist: 'Augustine’s City of God helped Europeans reimagine history as a spiritual journey rather than tying human destiny solely to the fate of Rome.',
+        sourceLabel: 'Encyclopaedia Britannica – Fall of Rome',
+        sourceUrl: 'https://www.britannica.com/place/ancient-Rome/The-fall-of-the-Western-Empire'
+      },
+
+      // ==================== MEDIEVAL ====================
+      {
+        era: 'medieval', category: 'philosopher', name: 'Boethius', dates: 'c. 480 – 524 CE',
+        summary: 'The "Last of the Romans"; wrote The Consolation of Philosophy while awaiting execution.',
+        ideas: 'Argued that true happiness lies in God and virtue rather than fickle fortune, and analyzed how divine foreknowledge is compatible with human free will.',
+        builtOn: 'Translated Aristotle’s logical works into Latin and synthesized Stoic resilience with Neoplatonic Christianity.',
+        influence: 'His translations provided Western Europe with its primary access to Aristotle for centuries, and his Consolation was one of the most widely read medieval books.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Boethius',
+        sourceUrl: 'https://plato.stanford.edu/entries/boethius/'
+      },
+      {
+        era: 'medieval', category: 'religion', name: 'Rise of Islam & Islamic Golden Age', dates: 'c. 622 – 1258 CE',
+        summary: 'Avicenna (Ibn Sina) and Averroes (Ibn Rushd) preserved, commented on, and expanded Greek philosophy.',
+        significance: 'In Baghdad and Córdoba, Islamic scholars translated Aristotle and Plato, advancing medicine, optics, algebra, and metaphysics.',
+        connection: 'Their Latin translations re-introduced Aristotle’s full corpus to Western Europe, sparking the high medieval Scholastic renaissance.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Arabic and Islamic Philosophy',
+        sourceUrl: 'https://plato.stanford.edu/entries/arabic-islamic-language/'
+      },
+      {
+        era: 'medieval', category: 'figure', name: 'Charlemagne', dates: '748 – 814 CE',
+        summary: 'King of the Franks and first Holy Roman Emperor; sparked the Carolingian Renaissance.',
+        significance: 'United much of Western Europe and actively sponsored schools, manuscript copying, and literacy across his realm.',
+        connection: 'Created the educational infrastructure (cathedral schools) that eventually evolved into Europe’s first universities.',
+        sourceLabel: 'Encyclopaedia Britannica – Charlemagne',
+        sourceUrl: 'https://www.britannica.com/biography/Charlemagne'
+      },
+      {
+        era: 'medieval', category: 'philosopher', name: 'Anselm of Canterbury', dates: '1033 – 1109 CE',
+        summary: 'Father of Scholasticism; famed for the Ontological Argument for God’s existence.',
+        ideas: 'Defined God as "that than which nothing greater can be conceived," arguing that a being existing in reality is greater than one existing only in the mind.',
+        builtOn: 'Followed Augustine’s motto "faith seeking understanding" (fides quaerens intellectum), applying rigorous logic to theology.',
+        influence: 'His ontological argument sparked centuries of debate among Thomas Aquinas, Descartes, Spinoza, Kant, and modern logicians.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Anselm',
+        sourceUrl: 'https://plato.stanford.edu/entries/anselm/'
+      },
+      {
+        era: 'medieval', category: 'science', name: 'University of Bologna', dates: '1088',
+        summary: 'The oldest continuously operating university in Europe, famed for pioneering legal studies.',
+        significance: 'Developed the concept of the universitas—a self-governing guild of scholars and students dedicated to higher learning.',
+        connection: 'Formalized the study of Roman law and natural philosophy, shaping Europe’s professional and intellectual classes.',
+        sourceLabel: 'Encyclopaedia Britannica – University of Bologna',
+        sourceUrl: 'https://www.britannica.com/topic/University-of-Bologna'
+      },
+      {
+        era: 'medieval', category: 'science', name: 'University of Oxford', dates: 'c. 1096',
+        summary: 'The oldest university in the English-speaking world.',
+        significance: 'Became a major center for Scholastic logic, natural philosophy, and later empirical science.',
+        connection: 'Produced thinkers such as Roger Bacon, William of Ockham, John Locke, and numerous modern philosophers.',
+        sourceLabel: 'Encyclopaedia Britannica – University of Oxford',
+        sourceUrl: 'https://www.britannica.com/topic/University-of-Oxford'
+      },
+      {
+        era: 'medieval', category: 'philosopher', name: 'Peter Abelard', dates: '1079 – 1142 CE',
+        summary: 'Brilliant medieval logician, ethicist, and famed teacher in Paris.',
+        ideas: 'In Sic et Non ("Yes and No"), juxtaposed contradictory Church authorities to train students in critical dialectical resolution. In ethics, emphasized moral intention over mere outward acts.',
+        builtOn: 'Sharpened the debate over universals, rejecting extreme Platonic realism in favor of conceptualism.',
+        influence: 'Pioneered the Scholastic method of disputation and helped make Paris the intellectual capital of medieval Europe.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Peter Abelard',
+        sourceUrl: 'https://plato.stanford.edu/entries/abelard/'
+      },
+      {
+        era: 'medieval', category: 'science', name: 'University of Paris (Sorbonne)', dates: 'c. 1150',
+        summary: 'The premier center of medieval theology and philosophy.',
+        significance: 'Hosted the greatest Scholastic debates over Aristotle, faith, and reason.',
+        connection: 'Home to figures like Peter Abelard, Thomas Aquinas, and later René Descartes and Jean-Paul Sartre.',
+        sourceLabel: 'Encyclopaedia Britannica – University of Paris',
+        sourceUrl: 'https://www.britannica.com/topic/University-of-Paris'
+      },
+      {
+        era: 'medieval', category: 'science', name: 'University of Cambridge', dates: '1209',
+        summary: 'Founded by scholars leaving Oxford; a powerhouse of mathematics, science, and philosophy.',
+        significance: 'Became synonymous with foundational breakthroughs in physics, logic, and analytic philosophy.',
+        connection: 'Home to Isaac Newton, Charles Darwin, Bertrand Russell, and Ludwig Wittgenstein.',
+        sourceLabel: 'Encyclopaedia Britannica – University of Cambridge',
+        sourceUrl: 'https://www.britannica.com/topic/University-of-Cambridge'
+      },
+      {
+        era: 'medieval', category: 'philosopher', name: 'Thomas Aquinas', dates: '1225 – 1274 CE',
+        summary: 'Towering Scholastic theologian and philosopher who harmonized Aristotle with Christianity.',
+        ideas: 'In Summa Theologiae, presented the "Five Ways" to argue for God’s existence and developed Natural Law theory, holding that reason and faith are complementary paths to truth.',
+        builtOn: 'Reconciled Aristotle’s newly rediscovered naturalism (via Avicenna and Averroes) with Augustine’s Christian framework.',
+        influence: 'Became the foundational thinker of Catholic philosophy (Thomism) and deeply influenced modern human rights and just-war theory.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Thomas Aquinas',
+        sourceUrl: 'https://plato.stanford.edu/entries/aquinas/'
+      },
+      {
+        era: 'medieval', category: 'philosopher', name: 'William of Ockham', dates: 'c. 1287 – 1347 CE',
+        summary: 'Franciscan friar famed for nominalism and "Ockham’s Razor."',
+        ideas: 'Argued that only individual things exist (universals are just names/concepts) and that explanations should not multiply entities beyond necessity.',
+        builtOn: 'Critiqued Aquinas’s synthesis of faith and reason, separating theology from strict rational demonstration.',
+        influence: 'Ockham’s Razor became a guiding principle of modern science, and his nominalism paved the way for British empiricism.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – William of Ockham',
+        sourceUrl: 'https://plato.stanford.edu/entries/ockham/'
+      },
+      {
+        era: 'medieval', category: 'history', name: 'The Black Death', dates: '1347 – 1351 CE',
+        summary: 'Devastating bubonic plague that wiped out roughly one-third to one-half of Europe’s population.',
+        howEraInfluencedPhil: 'Shattered medieval confidence in institutional authority and provoked intense reflection on mortality, fate, and the limits of human knowledge.',
+        howPhilInfluencedHist: 'Shifting theological and humanist attitudes toward the value of earthly life helped accelerate the transition from the Middle Ages to the Renaissance.',
+        sourceLabel: 'Encyclopaedia Britannica – Black Death',
+        sourceUrl: 'https://www.britannica.com/event/Black-Death'
+      },
+      {
+        era: 'medieval', category: 'history', name: 'Gutenberg Printing Press', dates: 'c. 1440',
+        summary: 'Movable-type printing revolutionized the spread of books and ideas across Europe.',
+        howEraInfluencedPhil: 'Enabled rapid dissemination of classical, humanist, and radical texts, allowing thinkers across borders to debate in real time.',
+        howPhilInfluencedHist: 'Humanist calls to read original sources fueled demand for printed Bibles and philosophical works, powering the Reformation and Enlightenment.',
+        sourceLabel: 'Encyclopaedia Britannica – Printing Press',
+        sourceUrl: 'https://www.britannica.com/technology/printing-press'
+      },
+      {
+        era: 'medieval', category: 'figure', name: 'Leonardo da Vinci', dates: '1452 – 1519',
+        summary: 'Archetypal Renaissance polymath, artist, anatomist, and inventor.',
+        significance: 'Embodied the Renaissance fusion of direct empirical observation, mathematics, and creative imagination.',
+        connection: 'Mirrored the humanist shift toward placing human curiosity and earthly investigation at the center of intellectual life.',
+        sourceLabel: 'Encyclopaedia Britannica – Leonardo da Vinci',
+        sourceUrl: 'https://www.britannica.com/biography/Leonardo-da-Vinci'
+      },
+
+      // ==================== MODERN ====================
+      {
+        era: 'modern', category: 'philosopher', name: 'Niccolò Machiavelli', dates: '1469 – 1527',
+        summary: 'Founder of modern political realism; authored The Prince.',
+        ideas: 'Separated politics from traditional Christian morality, advising rulers to study history and human nature as they actually are—not as they ought to be.',
+        builtOn: 'Broke with Plato, Aristotle, and medieval thinkers who viewed politics primarily as a vehicle for cultivating moral virtue.',
+        influence: 'Launched modern political science and influenced realpolitik, Hobbes, Spinoza, and democratic theories of checks and balances.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Machiavelli',
+        sourceUrl: 'https://plato.stanford.edu/entries/machiavelli/'
+      },
+      {
+        era: 'modern', category: 'religion', name: 'Martin Luther & Protestant Reformation', dates: '1517',
+        summary: 'Challenged papal authority and inaugurated the Protestant Reformation.',
+        significance: 'Asserted salvation by faith alone and the authority of scripture interpreted by individual conscience.',
+        connection: 'Broke the intellectual monopoly of the medieval Church, encouraging individualism, literacy, and eventually philosophical skepticism and religious toleration.',
+        sourceLabel: 'Encyclopaedia Britannica – Reformation',
+        sourceUrl: 'https://www.britannica.com/event/Reformation'
+      },
+      {
+        era: 'modern', category: 'science', name: 'Copernican Heliocentrism', dates: '1543',
+        summary: 'Nicolaus Copernicus proposed that the Earth revolves around the Sun.',
+        significance: 'Decentered humanity from the physical center of the cosmos, launching the Scientific Revolution.',
+        connection: 'Forced philosophers to rethink traditional Aristotelian cosmology and authority, inspiring Kant’s later "Copernican Revolution" in epistemology.',
+        sourceLabel: 'Encyclopaedia Britannica – Nicolaus Copernicus',
+        sourceUrl: 'https://www.britannica.com/biography/Nicolaus-Copernicus'
+      },
+      {
+        era: 'modern', category: 'figure', name: 'William Shakespeare', dates: '1564 – 1616',
+        summary: 'Playwright and poet of the English Renaissance.',
+        significance: 'Explored human psychology, ambition, doubt, and moral ambiguity with unprecedented depth.',
+        connection: 'Characters like Hamlet dramatize the very crisis of skepticism, self-reflection, and autonomy defining early modern philosophy.',
+        sourceLabel: 'Encyclopaedia Britannica – William Shakespeare',
+        sourceUrl: 'https://www.britannica.com/biography/William-Shakespeare'
+      },
+      {
+        era: 'modern', category: 'philosopher', name: 'Francis Bacon', dates: '1561 – 1626',
+        summary: 'Pioneer of empiricism and the scientific method; authored Novum Organum.',
+        ideas: 'Championed inductive reasoning rooted in systematic observation and experimentation, coined "knowledge is power," and identified the "Idols of the Mind"—cognitive biases that distort human judgment.',
+        builtOn: 'Rejected Aristotelian scholasticism and purely deductive syllogistic logic, arguing they organized existing ideas rather than discovering new truths about nature.',
+        influence: 'Laid the philosophical groundwork for the modern Scientific Method, inspired the founding of the Royal Society, and influenced Enlightenment encyclopedists and British empiricists.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Francis Bacon',
+        sourceUrl: 'https://plato.stanford.edu/entries/francis-bacon/'
+      },
+      {
+        era: 'modern', category: 'philosopher', name: 'Thomas Hobbes', dates: '1588 – 1679',
+        summary: 'Materialist philosopher and social contract theorist; authored Leviathan.',
+        ideas: 'Depicting the pre-political "state of nature" as a war of all against all where life is "solitary, poor, nasty, brutish, and short," he argued people rationally surrender freedoms to an absolute sovereign for peace and security.',
+        builtOn: 'Broke with Aristotle’s view of humans as naturally political animals and rejected the divine right of kings, grounding authority instead in secular consent and a mechanistic view of human nature.',
+        influence: 'Sparked foundational debates with John Locke, Jean-Jacques Rousseau, and later liberal thinkers, establishing the framework for modern political philosophy and international relations.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Thomas Hobbes',
+        sourceUrl: 'https://plato.stanford.edu/entries/hobbes/'
+      },
+      {
+        era: 'modern', category: 'science', name: "Galileo's Telescope & Trial", dates: '1609 – 1633',
+        summary: 'Championed mathematical physics and telescopic observation, leading to conflict with the Inquisition.',
+        significance: 'Established controlled observation and mathematics as the language of the natural world.',
+        connection: 'Prompted René Descartes to seek an unshakeable, rational foundation for modern science.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Galileo Galilei',
+        sourceUrl: 'https://plato.stanford.edu/entries/galileo/'
+      },
+      {
+        era: 'modern', category: 'science', name: 'Harvard University', dates: '1636',
+        summary: 'Oldest institution of higher education in the United States.',
+        significance: 'Transplanted European university traditions to the New World, evolving from a Puritan seminary into a global research center.',
+        connection: 'Later home to William James, C.S. Peirce, W.V.O. Quine, and John Rawls.',
+        sourceLabel: 'Encyclopaedia Britannica – Harvard University',
+        sourceUrl: 'https://www.britannica.com/topic/Harvard-University'
+      },
+      {
+        era: 'modern', category: 'philosopher', name: 'René Descartes', dates: '1596 – 1650',
+        summary: 'Father of Modern Philosophy and Continental Rationalism; famed for "Cogito, ergo sum."',
+        ideas: 'Used radical doubt to strip away uncertain beliefs, arriving at the indubitable truth "I think, therefore I am." Proposed mind-body dualism separating mental substance from extended matter.',
+        builtOn: 'Rejected Scholastic reliance on Aristotle and authority, modeling philosophy on Euclidean geometry.',
+        influence: 'Shifted philosophy from metaphysics to epistemology (how do we know?) and sparked the centuries-long mind-body problem.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Descartes',
+        sourceUrl: 'https://plato.stanford.edu/entries/descartes/'
+      },
+      {
+        era: 'modern', category: 'history', name: 'Peace of Westphalia', dates: '1648',
+        summary: 'Ended the devastating Thirty Years’ War and established the modern system of sovereign nation-states.',
+        howEraInfluencedPhil: 'Exhaustion with religious warfare motivated philosophers like Hobbes and Locke to ground political legitimacy in secular social contracts rather than divine right.',
+        howPhilInfluencedHist: 'Ideas of natural law and sovereignty (Grotius, Bodin) helped craft the diplomatic framework for international law.',
+        sourceLabel: 'Encyclopaedia Britannica – Peace of Westphalia',
+        sourceUrl: 'https://www.britannica.com/event/Peace-of-Westphalia'
+      },
+      {
+        era: 'modern', category: 'philosopher', name: 'Baruch Spinoza', dates: '1632 – 1677',
+        summary: 'Radical rationalist who identified God with Nature (Deus sive Natura).',
+        ideas: 'In Ethics, argued there is only one infinite substance—God or Nature—of which mind and matter are parallel attributes. Advocated freedom of thought and democracy.',
+        builtOn: 'Resolved Descartes’ mind-body dualism into monism and broke radically with traditional religious orthodoxy.',
+        influence: 'Profoundly inspired the Enlightenment, German Idealism, Romanticism, Albert Einstein, and modern secular humanism.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Spinoza',
+        sourceUrl: 'https://plato.stanford.edu/entries/spinoza/'
+      },
+      {
+        era: 'modern', category: 'science', name: "Newton's Principia", dates: '1687',
+        summary: 'Formulated the laws of motion and universal gravitation.',
+        significance: 'Unified terrestrial and celestial physics under precise mathematical laws.',
+        connection: 'Created the mechanistic worldview that defined the Enlightenment and pushed philosophers to seek equally universal laws for human nature and society.',
+        sourceLabel: 'Encyclopaedia Britannica – Isaac Newton',
+        sourceUrl: 'https://www.britannica.com/biography/Isaac-Newton'
+      },
+      {
+        era: 'modern', category: 'philosopher', name: 'John Locke', dates: '1632 – 1704',
+        summary: 'Pioneer of British Empiricism and classical liberalism.',
+        ideas: 'Argued the mind begins as a blank slate (tabula rasa) shaped by experience. Championed natural rights (life, liberty, property), government by consent, and religious toleration.',
+        builtOn: 'Rejected Descartes’ innate ideas and challenged absolute monarchy as defended by Thomas Hobbes.',
+        influence: 'Directly inspired the American Declaration of Independence, the U.S. Constitution, and modern liberal democracy.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – John Locke',
+        sourceUrl: 'https://plato.stanford.edu/entries/locke/'
+      },
+      {
+        era: 'modern', category: 'philosopher', name: 'Gottfried Wilhelm Leibniz', dates: '1646 – 1716',
+        summary: 'Co-inventor of calculus; rationalist philosopher of monads and "the best of all possible worlds."',
+        ideas: 'Proposed that reality consists of simple, non-physical perceiving substances called monads harmonized by God, and argued God chose the best possible universe.',
+        builtOn: 'Developed a pluralistic rationalism contrasting with Spinoza’s single substance and Locke’s empiricism.',
+        influence: 'Pioneered formal symbolic logic, anticipated modern computing, and was famously satirized in Voltaire’s Candide.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Leibniz',
+        sourceUrl: 'https://plato.stanford.edu/entries/leibniz/'
+      },
+      {
+        era: 'modern', category: 'philosopher', name: 'George Berkeley', dates: '1685 – 1753',
+        summary: 'Empirical idealist famed for "to be is to be perceived" (esse est percipi).',
+        ideas: 'Denied the existence of mind-independent material matter, arguing that physical objects are collections of ideas sustained in minds and ultimately in God’s mind.',
+        builtOn: 'Pushed Locke’s empiricism to its logical limit to defend religion against materialism and skepticism.',
+        influence: 'Challenged David Hume and Immanuel Kant to wrestle with how perception relates to reality.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – George Berkeley',
+        sourceUrl: 'https://plato.stanford.edu/entries/berkeley/'
+      },
+      {
+        era: 'modern', category: 'history', name: 'The Enlightenment', dates: 'c. 1715 – 1789',
+        summary: 'Intellectual movement championing reason, science, individual liberty, and skepticism of dogma.',
+        howEraInfluencedPhil: 'Public salons, encyclopedias, and rising literacy encouraged philosophers to write directly for society to reform law, education, and government.',
+        howPhilInfluencedHist: 'Philosophical critiques by Voltaire, Montesquieu, Rousseau, and Locke directly inspired constitutional democracy, abolitionism, and human rights.',
+        sourceLabel: 'Encyclopaedia Britannica – Enlightenment',
+        sourceUrl: 'https://www.britannica.com/event/Enlightenment-European-history'
+      },
+      {
+        era: 'modern', category: 'philosopher', name: 'David Hume', dates: '1711 – 1776',
+        summary: 'Scottish Enlightenment empiricist and skeptic of causation, induction, and the fixed self.',
+        ideas: 'Argued we never directly perceive cause-and-effect (only habit/constant conjunction), exposed the "is-ought" gap, and claimed reason is the "slave of the passions."',
+        builtOn: 'Radicalized Locke and Berkeley’s empiricism into a brilliant critique of rationalist metaphysics.',
+        influence: 'Awoke Immanuel Kant from his "dogmatic slumber" and heavily influenced modern science, economics, and analytic philosophy.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – David Hume',
+        sourceUrl: 'https://plato.stanford.edu/entries/hume/'
+      },
+      {
+        era: 'modern', category: 'philosopher', name: 'Jean-Jacques Rousseau', dates: '1712 – 1778',
+        summary: 'Social contract theorist and precursor to Romanticism; wrote The Social Contract.',
+        ideas: 'Declared "Man is born free, and everywhere he is in chains." Argued legitimate government rests on the "general will" of the people, while civilization often corrupts natural goodness.',
+        builtOn: 'Contrasted with Enlightenment optimism about progress and differed from Hobbes’s and Locke’s views of the state of nature.',
+        influence: 'Profoundly influenced the French Revolution, Kantian ethics, Romantic literature, and modern theories of democracy and education.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Rousseau',
+        sourceUrl: 'https://plato.stanford.edu/entries/rousseau/'
+      },
+      {
+        era: 'modern', category: 'philosopher', name: 'Immanuel Kant', dates: '1724 – 1804',
+        summary: 'Synthesized rationalism and empiricism; pioneered deontological ethics (the Categorical Imperative).',
+        ideas: 'In Critique of Pure Reason, argued the mind actively structures experience through space, time, and categories. In ethics, insisted we act only on principles we could will as universal law.',
+        builtOn: 'Resolved the deadlock between Continental rationalists (Descartes, Leibniz) and British empiricists (Hume).',
+        influence: 'Transformed every branch of philosophy—sparking German Idealism, phenomenology, modern human rights, and liberal ethics (John Rawls).',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Immanuel Kant',
+        sourceUrl: 'https://plato.stanford.edu/entries/kant/'
+      },
+      {
+        era: 'modern', category: 'history', name: 'French Revolution', dates: '1789 – 1799',
+        summary: 'Overthrew the French monarchy and proclaimed the Rights of Man and of the Citizen.',
+        howEraInfluencedPhil: 'The revolution’s ideals and subsequent Reign of Terror sparked intense philosophical debates on progress, liberty, and radical change (Burke, Hegel, Marx).',
+        howPhilInfluencedHist: 'Enlightenment philosophy provided the very vocabulary of liberty, equality, fraternity, and popular sovereignty that toppled feudal Europe.',
+        sourceLabel: 'Encyclopaedia Britannica – French Revolution',
+        sourceUrl: 'https://www.britannica.com/event/French-Revolution'
+      },
+      {
+        era: 'modern', category: 'figure', name: 'Napoleon Bonaparte', dates: '1769 – 1821',
+        summary: 'French military leader and Emperor who reshaped Europe.',
+        significance: 'Spread the Napoleonic Code—codifying legal equality and secular law—across conquered territories.',
+        connection: 'Hegel famously witnessed Napoleon riding through Jena in 1806 and called him "the world-soul on horseback."',
+        sourceLabel: 'Encyclopaedia Britannica – Napoleon',
+        sourceUrl: 'https://www.britannica.com/biography/Napoleon-I'
+      },
+      {
+        era: 'modern', category: 'philosopher', name: 'G.W.F. Hegel', dates: '1770 – 1831',
+        summary: 'Architect of Absolute Idealism and historical dialectics.',
+        ideas: 'Viewed history as the unfolding of Spirit/Reason (Geist) through dialectical conflict toward greater self-consciousness and freedom.',
+        builtOn: 'Expanded Kant’s idealism by making reason dynamic and historical rather than fixed and timeless.',
+        influence: 'Catalyzed Marxism, existentialism, phenomenology, and modern historical and cultural theory.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Hegel',
+        sourceUrl: 'https://plato.stanford.edu/entries/hegel/'
+      },
+      {
+        era: 'modern', category: 'philosopher', name: 'Arthur Schopenhauer', dates: '1788 – 1860',
+        summary: 'Philosopher of the blind, striving "Will" and aesthetic release.',
+        ideas: 'Saw the underlying reality of the world as a restless, insatiable Will that generates suffering; offered art and compassion as temporary relief.',
+        builtOn: 'Combined Kant’s distinction between appearance and thing-in-itself with Buddhist and Upanishadic insights.',
+        influence: 'Deeply influenced Friedrich Nietzsche, Sigmund Freud, Ludwig Wittgenstein, and artists like Richard Wagner.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Schopenhauer',
+        sourceUrl: 'https://plato.stanford.edu/entries/schopenhauer/'
+      },
+      {
+        era: 'modern', category: 'history', name: 'Industrial Revolution', dates: 'c. 1760 – 1840',
+        summary: 'Rapid shift from agrarian economies to mechanized factories, urbanization, and global capitalism.',
+        howEraInfluencedPhil: 'Poverty, alienation, and rapid technological change drove thinkers like Mill and Marx to analyze labor, class, and utilitarian social reform.',
+        howPhilInfluencedHist: 'Philosophical critiques of industrial capitalism gave rise to both modern labor movements and welfare-state liberalism.',
+        sourceLabel: 'Encyclopaedia Britannica – Industrial Revolution',
+        sourceUrl: 'https://www.britannica.com/event/Industrial-Revolution'
+      },
+      {
+        era: 'modern', category: 'science', name: "Babbage's Analytical Engine & Ada Lovelace", dates: '1837 – 1843',
+        summary: 'Conception of the first general-purpose mechanical computer and the first published computer algorithm.',
+        significance: 'Charles Babbage designed a programmable mechanical engine using punched cards, while Ada Lovelace wrote its first algorithm and envisioned machines manipulating abstract symbols beyond mere numbers.',
+        connection: 'Built directly on formal logic and inspired later philosophical inquiries into the mechanization of thought, symbol manipulation, and the foundations of artificial intelligence.',
+        sourceLabel: 'Encyclopaedia Britannica – Ada Lovelace',
+        sourceUrl: 'https://www.britannica.com/biography/Ada-Lovelace'
+      },
+      {
+        era: 'modern', category: 'philosopher', name: 'Søren Kierkegaard', dates: '1813 – 1855',
+        summary: 'Father of Christian Existentialism; championed individual subjectivity and the "leap of faith."',
+        ideas: 'Argued that objective systems miss what matters most: the passionate, anxious choices of the single individual standing before God.',
+        builtOn: 'Fiercely opposed Hegel’s abstract, all-encompassing rational system and conventional state Christianity.',
+        influence: 'Laid the foundation for 20th-century existentialism (Heidegger, Sartre, Camus) and modern theology.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Kierkegaard',
+        sourceUrl: 'https://plato.stanford.edu/entries/kierkegaard/'
+      },
+      {
+        era: 'modern', category: 'philosopher', name: 'John Stuart Mill', dates: '1806 – 1873',
+        summary: 'Champion of Utilitarianism, free speech, and women’s equality.',
+        ideas: 'In On Liberty, defended freedom of expression and the "Harm Principle." In Utilitarianism, refined happiness into higher and lower pleasures.',
+        builtOn: 'Humanized Jeremy Bentham’s quantitative utilitarianism by emphasizing individuality and quality of life.',
+        influence: 'Shaped modern liberal democracy, free speech jurisprudence, and early feminist philosophy (with Harriet Taylor Mill).',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – John Stuart Mill',
+        sourceUrl: 'https://plato.stanford.edu/entries/mill/'
+      },
+      {
+        era: 'modern', category: 'philosopher', name: 'Karl Marx', dates: '1818 – 1883',
+        summary: 'Developed historical materialism and a sweeping critique of capitalism.',
+        ideas: 'Argued that economic relations drive history, that capitalism alienates workers, and that philosophy should not merely interpret the world, but change it.',
+        builtOn: 'Inverted Hegel’s idealism ("standing Hegel on his head"), grounding dialectics in material class struggle.',
+        influence: 'Reshaped 20th-century global politics, sociology, economics, and critical theory.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Karl Marx',
+        sourceUrl: 'https://plato.stanford.edu/entries/marx/'
+      },
+      {
+        era: 'modern', category: 'science', name: "Darwin's On the Origin of Species", dates: '1859',
+        summary: 'Introduced evolution by natural selection.',
+        significance: 'Explained the diversity of life without appealing to fixed essences or divine design.',
+        connection: 'Profoundly challenged Aristotelian teleology and reshaped philosophy of mind, ethics, and religion.',
+        sourceLabel: 'Encyclopaedia Britannica – Charles Darwin',
+        sourceUrl: 'https://www.britannica.com/biography/Charles-Darwin'
+      },
+      {
+        era: 'modern', category: 'figure', name: 'Abraham Lincoln', dates: '1809 – 1865',
+        summary: '16th U.S. President who led the nation through the Civil War and ended slavery.',
+        significance: 'Redefined the American experiment around universal equality and democratic self-government.',
+        connection: 'Translates Enlightenment natural-rights philosophy into constitutional reality at a defining moral crisis.',
+        sourceLabel: 'Encyclopaedia Britannica – Abraham Lincoln',
+        sourceUrl: 'https://www.britannica.com/biography/Abraham-Lincoln'
+      },
+      {
+        era: 'modern', category: 'philosopher', name: 'Friedrich Nietzsche', dates: '1844 – 1900',
+        summary: 'Proclaimed the "death of God," critiqued traditional morality, and urged self-overcoming.',
+        ideas: 'Traced how values emerge historically, contrasted "master" and "slave" morality, and offered concepts like the Will to Power, Übermensch, and Eternal Recurrence.',
+        builtOn: 'Radicalized Schopenhauer’s Will while fiercely attacking Platonic metaphysics, Christianity, and Enlightenment egalitarianism.',
+        influence: 'A seismic force behind existentialism, psychoanalysis, postmodernism (Foucault, Derrida), and modern literature.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Nietzsche',
+        sourceUrl: 'https://plato.stanford.edu/entries/nietzsche/'
+      },
+      {
+        era: 'modern', category: 'religion', name: 'Swami Vivekananda & Modern Eastern Thought', dates: '1893',
+        summary: 'Addressed the World’s Parliament of Religions in Chicago, introducing Vedanta and Yoga to the West.',
+        significance: 'Presented Hindu philosophy as a rational, universal spirituality emphasizing religious pluralism.',
+        connection: 'Sparked sustained 20th-century dialogue between Eastern traditions and Western philosophy, psychology, and culture.',
+        sourceLabel: 'Encyclopaedia Britannica – Vivekananda',
+        sourceUrl: 'https://www.britannica.com/biography/Vivekananda'
+      },
+
+      // ==================== CONTEMPORARY ====================
+      {
+        era: 'contemporary', category: 'philosopher', name: 'Edmund Husserl', dates: '1859 – 1938',
+        summary: 'Founder of Phenomenology—the rigorous study of conscious lived experience.',
+        ideas: 'Urged a return "to the things themselves," using phenomenological reduction (epoché) to examine how consciousness intends and constitutes meaning.',
+        builtOn: 'Responded to psychologism and scientific reductionism by defending the irreducible first-person perspective.',
+        influence: 'Directly trained Martin Heidegger and shaped Sartre, Merleau-Ponty, de Beauvoir, and cognitive science.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Edmund Husserl',
+        sourceUrl: 'https://plato.stanford.edu/entries/husserl/'
+      },
+      {
+        era: 'contemporary', category: 'science', name: "Einstein's Theory of Relativity", dates: '1905 / 1915',
+        summary: 'Overturned Newtonian absolute space and time with spacetime curvature.',
+        significance: 'Showed that time and space are relative to the observer’s frame of reference and gravity.',
+        connection: 'Directly challenged Kant’s view that Euclidean space is an immutable structure of human intuition, revitalizing philosophy of science.',
+        sourceLabel: 'Encyclopaedia Britannica – Relativity',
+        sourceUrl: 'https://www.britannica.com/science/relativity'
+      },
+      {
+        era: 'contemporary', category: 'figure', name: 'Marie Curie', dates: '1867 – 1934',
+        summary: 'Pioneering physicist and chemist; first person to win two Nobel Prizes in different sciences.',
+        significance: 'Discovered polonium and radium, revolutionizing atomic physics and medicine.',
+        connection: 'Symbolizes the triumphant, collaborative, and inclusive spirit of 20th-century empirical science.',
+        sourceLabel: 'Encyclopaedia Britannica – Marie Curie',
+        sourceUrl: 'https://www.britannica.com/biography/Marie-Curie'
+      },
+      {
+        era: 'contemporary', category: 'figure', name: 'Pablo Picasso', dates: '1881 – 1973',
+        summary: 'Co-founder of Cubism and towering figure of 20th-century modern art.',
+        significance: 'Fractured single-point perspective to represent reality from multiple simultaneous viewpoints.',
+        connection: 'Mirrored contemporary philosophy’s rejection of a single fixed, objective vantage point.',
+        sourceLabel: 'Encyclopaedia Britannica – Pablo Picasso',
+        sourceUrl: 'https://www.britannica.com/biography/Pablo-Picasso'
+      },
+      {
+        era: 'contemporary', category: 'philosopher', name: 'Bertrand Russell', dates: '1872 – 1970',
+        summary: 'Co-founder of Analytic Philosophy; logician, mathematician, and public pacifist.',
+        ideas: 'Developed logical atomism and the Theory of Descriptions to dissolve philosophical confusion through formal symbolic logic.',
+        builtOn: 'Revolted against British Hegelian Idealism, championing precision, clarity, and scientific rigor.',
+        influence: 'Defined the analytic tradition across English-speaking universities and deeply influenced Wittgenstein and computer science.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Bertrand Russell',
+        sourceUrl: 'https://plato.stanford.edu/entries/russell/'
+      },
+      {
+        era: 'contemporary', category: 'history', name: 'World Wars I & II', dates: '1914 – 1945',
+        summary: 'Global conflicts, totalitarianism, the Holocaust, and the dawn of the nuclear age.',
+        howEraInfluencedPhil: 'Shattered naive faith in inevitable progress, driving existentialism, Hannah Arendt’s study of totalitarianism, and renewed human rights ethics.',
+        howPhilInfluencedHist: 'Philosophical critiques of ideology and nationalism helped inspire the United Nations, the Universal Declaration of Human Rights, and post-war international law.',
+        sourceLabel: 'Encyclopaedia Britannica – World War II',
+        sourceUrl: 'https://www.britannica.com/event/World-War-II'
+      },
+      {
+        era: 'contemporary', category: 'science', name: 'Quantum Mechanics', dates: '1920s',
+        summary: 'Revealed a probabilistic, non-intuitive subatomic realm.',
+        significance: 'Challenged classical determinism with wave-particle duality and the uncertainty principle.',
+        connection: 'Sparked deep philosophical debates about realism, causality, and the role of the observer.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Quantum Mechanics',
+        sourceUrl: 'https://plato.stanford.edu/entries/qm/'
+      },
+      {
+        era: 'contemporary', category: 'science', name: 'Alan Turing & the Turing Machine', dates: '1936 / 1950',
+        summary: 'Formalized computation and algorithms, later introducing the Turing Test for machine intelligence.',
+        significance: 'Turing’s universal machine provided the mathematical blueprint for all modern digital computers and proved fundamental limits on what can be computed.',
+        connection: 'Profoundly reshaped philosophy of mind, epistemology, and debates over whether machines can truly think, understand, or possess consciousness.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Alan Turing',
+        sourceUrl: 'https://plato.stanford.edu/entries/turing/'
+      },
+      {
+        era: 'contemporary', category: 'science', name: 'Invention of the Transistor (Bell Labs)', dates: '1947',
+        summary: 'Solid-state semiconductor switch that replaced bulky vacuum tubes.',
+        significance: 'Enabled dramatic miniaturization, speed, and energy efficiency—the physical bedrock of every modern chip and digital device.',
+        connection: 'Made global computing ubiquitous, accelerating philosophical debates over automation, technological determinism, and human agency.',
+        sourceLabel: 'Encyclopaedia Britannica – Transistor',
+        sourceUrl: 'https://www.britannica.com/technology/transistor'
+      },
+      {
+        era: 'contemporary', category: 'philosopher', name: 'Ludwig Wittgenstein', dates: '1889 – 1951',
+        summary: 'Authored two radically different masterpieces reshaping the philosophy of language.',
+        ideas: 'Early (Tractatus): language pictures logical reality ("whereof one cannot speak, thereof one must be silent"). Late (Philosophical Investigations): meaning is use within social "language games."',
+        builtOn: 'First extended Russell and Frege’s logic, then dramatically dismantled his own early picture theory.',
+        influence: 'One of the most influential 20th-century thinkers across analytic philosophy, linguistics, and cultural theory.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Wittgenstein',
+        sourceUrl: 'https://plato.stanford.edu/entries/wittgenstein/'
+      },
+      {
+        era: 'contemporary', category: 'philosopher', name: 'Martin Heidegger', dates: '1889 – 1976',
+        summary: 'Author of Being and Time; revolutionized ontology and continental philosophy.',
+        ideas: 'Investigated the meaning of Being through human existence (Dasein)—a being thrown into the world, aware of mortality, and capable of authentic or inauthentic living.',
+        builtOn: 'Transformed Husserl’s phenomenology from the study of consciousness into the study of lived existence and temporality.',
+        influence: 'Shaped Sartre, Arendt, Gadamer, Foucault, Derrida, and modern critiques of technology.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Heidegger',
+        sourceUrl: 'https://plato.stanford.edu/entries/heidegger/'
+      },
+      {
+        era: 'contemporary', category: 'philosopher', name: 'Jean-Paul Sartre', dates: '1905 – 1980',
+        summary: 'Icon of French Existentialism; famed for "existence precedes essence."',
+        ideas: 'Argued that humans have no fixed nature or destiny—we are "condemned to be free" and solely responsible for creating our meaning through action.',
+        builtOn: 'Merged Heidegger’s ontology, Husserl’s phenomenology, and Kierkegaard’s anxiety into an atheistic, politically engaged humanism.',
+        influence: 'Defined post-war intellectual culture, literature, psychology, and anti-colonial thought.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Sartre',
+        sourceUrl: 'https://plato.stanford.edu/entries/sartre/'
+      },
+      {
+        era: 'contemporary', category: 'philosopher', name: 'Simone de Beauvoir', dates: '1908 – 1986',
+        summary: 'Existentialist philosopher and author of The Second Sex.',
+        ideas: 'Declared "One is not born, but rather becomes, a woman," analyzing how women have been historically positioned as "the Other" and arguing for shared ethical freedom.',
+        builtOn: 'Developed existentialist ethics (The Ethics of Ambiguity) beyond Sartre’s early individualism, emphasizing embodied situation and social power.',
+        influence: 'Ignited second-wave feminism and fundamentally transformed gender studies, ethics, and social philosophy.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Simone de Beauvoir',
+        sourceUrl: 'https://plato.stanford.edu/entries/beauvoir/'
+      },
+      {
+        era: 'contemporary', category: 'science', name: 'Discovery of DNA Structure', dates: '1953',
+        summary: 'Watson, Crick, Franklin, and Wilkins revealed the double helix structure of DNA.',
+        significance: 'Unlocked the molecular code of heredity and modern biotechnology.',
+        connection: 'Raised pressing contemporary philosophical questions in bioethics, human identity, and determinism.',
+        sourceLabel: 'Encyclopaedia Britannica – DNA',
+        sourceUrl: 'https://www.britannica.com/science/DNA'
+      },
+      {
+        era: 'contemporary', category: 'philosopher', name: 'Hannah Arendt', dates: '1906 – 1975',
+        summary: 'Political theorist of totalitarianism, the "banality of evil," and active civic life.',
+        ideas: 'Analyzed how ordinary bureaucracy enables atrocity, and championed public speech, action, and plurality as the heart of democratic freedom.',
+        builtOn: 'Drew on Aristotle, Kant, and Heidegger while critically departing from traditional philosophy’s disdain for everyday politics.',
+        influence: 'A vital voice for understanding democracy, refugees, statelessness, and political responsibility today.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Hannah Arendt',
+        sourceUrl: 'https://plato.stanford.edu/entries/arendt/'
+      },
+      {
+        era: 'contemporary', category: 'figure', name: 'Martin Luther King Jr.', dates: '1929 – 1968',
+        summary: 'Leader of the U.S. Civil Rights Movement; champion of nonviolent resistance.',
+        significance: 'Mobilized millions to dismantle racial segregation and expand democratic equality.',
+        connection: 'Synthesized Christian theology, Gandhi’s nonviolence, and Thomistic/Kantian natural-law arguments ("an unjust law is no law at all").',
+        sourceLabel: 'Encyclopaedia Britannica – Martin Luther King Jr.',
+        sourceUrl: 'https://www.britannica.com/biography/Martin-Luther-King-Jr'
+      },
+      {
+        era: 'contemporary', category: 'science', name: 'Birth of ARPANET', dates: '1969',
+        summary: 'First decentralized packet-switching network linking major research universities.',
+        significance: 'Laid the technical foundation for the modern internet, enabling resilient, distributed digital communication across distance.',
+        connection: 'Reshaped social epistemology, collaborative knowledge production, and theories of networked society and public discourse.',
+        sourceLabel: 'Encyclopaedia Britannica – ARPANET',
+        sourceUrl: 'https://www.britannica.com/topic/ARPANET'
+      },
+      {
+        era: 'contemporary', category: 'science', name: 'Intel 4004 Microprocessor & Personal Computing', dates: '1971',
+        summary: 'The first commercial microprocessor, packing a full CPU onto a single silicon chip.',
+        significance: 'Catalyzed the personal computer revolution, bringing computational power out of institutional mainframes and into homes and offices.',
+        connection: 'Transformed everyday work, autonomy, and ethics—sparking questions about digital privacy, intellectual property, and economic disruption.',
+        sourceLabel: 'Encyclopaedia Britannica – Microprocessor',
+        sourceUrl: 'https://www.britannica.com/technology/microprocessor'
+      },
+      {
+        era: 'contemporary', category: 'philosopher', name: 'Michel Foucault', dates: '1926 – 1984',
+        summary: 'Historian of systems of thought who examined how power and knowledge intertwine.',
+        ideas: 'Traced how institutions (prisons, clinics, schools) shape norms, madness, sexuality, and what societies count as "truth" (power/knowledge).',
+        builtOn: 'Extended Nietzsche’s genealogical method to analyze modern institutions rather than timeless abstractions.',
+        influence: 'Transformative across sociology, history, queer theory, media studies, and critiques of surveillance.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Michel Foucault',
+        sourceUrl: 'https://plato.stanford.edu/entries/foucault/'
+      },
+      {
+        era: 'contemporary', category: 'philosopher', name: 'John Rawls', dates: '1921 – 2002',
+        summary: 'Revived political philosophy with A Theory of Justice.',
+        ideas: 'Proposed choosing social principles from behind a "Veil of Ignorance"—where you don’t know your wealth, race, or talents—yielding equal liberty and protecting the least advantaged.',
+        builtOn: 'Updated the social contract tradition of Locke, Rousseau, and Kant to challenge pure utilitarianism.',
+        influence: 'The single most influential work of 20th-century English-speaking political philosophy.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – John Rawls',
+        sourceUrl: 'https://plato.stanford.edu/entries/rawls/'
+      },
+      {
+        era: 'contemporary', category: 'philosopher', name: 'Jacques Derrida', dates: '1930 – 2004',
+        summary: 'Founder of Deconstruction; analyzed hidden assumptions and binary oppositions in texts.',
+        ideas: 'Showed that language and meaning are perpetually unstable ("différance"), resisting any single final, fixed foundation.',
+        builtOn: 'Engaged closely with Heidegger, Husserl, Saussure, and the entire canon from Plato onward.',
+        influence: 'Deeply impacted literary criticism, architecture, law, and postmodern thought worldwide.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Jacques Derrida',
+        sourceUrl: 'https://plato.stanford.edu/entries/derrida/'
+      },
+      {
+        era: 'contemporary', category: 'science', name: 'Public Release of the World Wide Web', dates: '1991',
+        summary: 'Tim Berners-Lee launched the hyperlinked information system built atop the internet.',
+        significance: 'Democratized global access to publishing, research, and communication through browsers and open web standards.',
+        connection: 'Radically altered the public sphere, journalism, truth-seeking, and philosophical debates over information overload and epistemic trust.',
+        sourceLabel: 'Encyclopaedia Britannica – World Wide Web',
+        sourceUrl: 'https://www.britannica.com/topic/World-Wide-Web'
+      },
+      {
+        era: 'contemporary', category: 'history', name: 'Digital & Information Revolution', dates: 'c. 1970s – Present',
+        summary: 'Personal computing, the internet, social media, and artificial intelligence.',
+        howEraInfluencedPhil: 'Prompts urgent inquiry into AI ethics, algorithmic bias, digital privacy, virtual reality, and what constitutes human consciousness and authenticity.',
+        howPhilInfluencedHist: 'Formal logic (Leibniz, Boole, Frege, Russell, Turing) literally made modern computing and programming languages possible.',
+        sourceLabel: 'Stanford Encyclopedia of Philosophy – Ethics of AI',
+        sourceUrl: 'https://plato.stanford.edu/entries/ethics-ai/'
+      },
+      {
+        era: 'contemporary', category: 'history', name: 'Release of the iPhone (Apple)', dates: '2007',
+        summary: 'Converged mobile phone, web browser, sensors, and pocket computer into a single touchscreen device.',
+        howEraInfluencedPhil: 'Transformed the phenomenology of daily life, human attention, and social interaction—fueling contemporary debates in the ethics of technology, digital well-being, and social epistemology.',
+        howPhilInfluencedHist: 'Questions of human-centered design, autonomy, and ethical responsibility raised by philosophers of technology increasingly shape debates over smartphone regulation and algorithmic feeds.',
+        sourceLabel: 'Encyclopaedia Britannica – iPhone',
+        sourceUrl: 'https://www.britannica.com/technology/iPhone'
+      },
+    ];
+
+    let activeFilter = 'all';
+
+    // Render Timeline
+    function renderTimeline() {
+      const root = document.getElementById('timeline-root');
+      root.innerHTML = '';
+
+      let totalVisible = 0;
+
+      ERAS.forEach((era) => {
+        const eraItems = TIMELINE_DATA.filter(
+          (item) => item.era === era.id && (activeFilter === 'all' || item.category === activeFilter)
+        );
+
+        if (eraItems.length === 0) return;
+        totalVisible += eraItems.length;
+
+        // Era Section Header
+        const section = document.createElement('section');
+        section.id = `era-${era.id}`;
+        section.className = 'relative mb-16 scroll-mt-32';
+
+        section.innerHTML = `
+          <div class="relative z-10 mx-auto mb-10 max-w-3xl overflow-hidden rounded-2xl ${era.headerBg} px-6 py-7 text-center text-white shadow-lg sm:px-10">
+            <span class="inline-block rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-white/95 backdrop-blur-sm">
+              ${era.dates}
+            </span>
+            <h2 class="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+              ${era.title}
+            </h2>
+            <p class="mx-auto mt-2 max-w-xl font-serif text-sm text-white/85 sm:text-base">
+              ${era.subtitle}
+            </p>
+          </div>
+          <div class="space-y-6 md:space-y-8" data-era-list="${era.id}"></div>
+        `;
+
+        const list = section.querySelector(`[data-era-list="${era.id}"]`);
+
+        eraItems.forEach((item) => {
+          const cat = CATEGORIES[item.category];
+          const isLeft = item.category === 'philosopher';
+          const wrapper = document.createElement('div');
+          wrapper.className = `relative flex items-start md:items-center ${
+            isLeft ? 'md:justify-start' : 'md:justify-end'
+          }`;
+
+          // Node dot on spine
+          const dot = document.createElement('div');
+          dot.className = `absolute left-[20px] top-6 z-10 h-4 w-4 -translate-x-1/2 rounded-full border-[3px] border-[#faf8f5] ${cat.dot} shadow-sm md:left-1/2 md:top-1/2 md:-translate-y-1/2`;
+          wrapper.appendChild(dot);
+
+          // Card button
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `timeline-card ml-11 w-[calc(100%-2.75rem)] rounded-xl border ${cat.border} bg-white/95 p-5 text-left shadow-sm focus:outline-none focus:ring-2 focus:ring-stone-400 md:ml-0 md:w-[calc(50%-2rem)] ${
+            isLeft ? 'md:mr-auto' : 'md:ml-auto'
+          }`;
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${cat.pill}">
+                <span class="h-1.5 w-1.5 rounded-full ${cat.dot}"></span>
+                ${cat.label}
+              </span>
+              <span class="text-xs font-semibold text-stone-500">${item.dates}</span>
+            </div>
+            <h3 class="mt-2.5 font-display text-xl font-bold text-ink leading-snug">
+              ${item.name}
+            </h3>
+            <p class="mt-1.5 font-serif text-sm leading-relaxed text-stone-600">
+              ${item.summary}
+            </p>
+            <span class="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-stone-700">
+              Read details
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          `;
+
+          card.addEventListener('click', () => openModal(item));
+          wrapper.appendChild(card);
+          list.appendChild(wrapper);
+        });
+
+        root.appendChild(section);
+      });
+
+      const countEl = document.getElementById('visible-count');
+      if (countEl) {
+        countEl.textContent =
+          activeFilter === 'all'
+            ? `Showing all ${totalVisible} entries`
+            : `Showing ${totalVisible} ${CATEGORIES[activeFilter].label} entries`;
+      }
+    }
+
+    // Open Modal
+    function openModal(item) {
+      const overlay = document.getElementById('modal-overlay');
+      const content = document.getElementById('modal-content');
+      const cat = CATEGORIES[item.category];
+      const era = ERAS.find((e) => e.id === item.era);
+
+      let bodyHtml = '';
+
+      if (item.category === 'philosopher') {
+        bodyHtml = `
+          <div class="mt-5 space-y-5 font-serif text-[15px] leading-relaxed text-stone-700">
+            <div class="rounded-xl bg-amber-50/70 p-4 border border-amber-200/70">
+              <h4 class="font-sans text-xs font-bold uppercase tracking-wider text-amber-900">Main Idea(s)</h4>
+              <p class="mt-1.5 text-ink">${item.ideas}</p>
+            </div>
+            <div>
+              <h4 class="font-sans text-xs font-bold uppercase tracking-wider text-stone-500">i) Built On / Contrasted With</h4>
+              <p class="mt-1">${item.builtOn}</p>
+            </div>
+            <div>
+              <h4 class="font-sans text-xs font-bold uppercase tracking-wider text-stone-500">ii) Influence on Subsequent History</h4>
+              <p class="mt-1">${item.influence}</p>
+            </div>
+          </div>
+        `;
+      } else if (item.category === 'history') {
+        bodyHtml = `
+          <div class="mt-5 space-y-5 font-serif text-[15px] leading-relaxed text-stone-700">
+            <div class="rounded-xl bg-rose-50/70 p-4 border border-rose-200/70">
+              <h4 class="font-sans text-xs font-bold uppercase tracking-wider text-rose-900">Overview</h4>
+              <p class="mt-1.5 text-ink">${item.summary}</p>
+            </div>
+            <div>
+              <h4 class="font-sans text-xs font-bold uppercase tracking-wider text-stone-500">How This Era Influenced Philosophy</h4>
+              <p class="mt-1">${item.howEraInfluencedPhil}</p>
+            </div>
+            <div>
+              <h4 class="font-sans text-xs font-bold uppercase tracking-wider text-stone-500">How Philosophy Influenced History</h4>
+              <p class="mt-1">${item.howPhilInfluencedHist}</p>
+            </div>
+          </div>
+        `;
+      } else {
+        bodyHtml = `
+          <div class="mt-5 space-y-5 font-serif text-[15px] leading-relaxed text-stone-700">
+            <div class="rounded-xl bg-stone-100/80 p-4 border border-stone-200">
+              <h4 class="font-sans text-xs font-bold uppercase tracking-wider text-stone-700">Significance</h4>
+              <p class="mt-1.5 text-ink">${item.significance}</p>
+            </div>
+            <div>
+              <h4 class="font-sans text-xs font-bold uppercase tracking-wider text-stone-500">Connection to the Timeline of Ideas</h4>
+              <p class="mt-1">${item.connection}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      content.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2 pr-8">
+          <span class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${cat.pill}">
+            <span class="h-1.5 w-1.5 rounded-full ${cat.dot}"></span>
+            ${cat.label}
+          </span>
+          <span class="rounded-full border px-2.5 py-0.5 text-xs font-semibold ${era.badgeClass}">
+            ${era.title}
+          </span>
+          <span class="text-xs font-semibold text-stone-500">${item.dates}</span>
+        </div>
+
+        <h3 id="modal-title" class="mt-3 pr-8 font-display text-3xl font-bold text-ink leading-tight">
+          ${item.name}
+        </h3>
+
+        ${bodyHtml}
+
+        <div class="mt-6 border-t border-stone-200 pt-4">
+          <h4 class="font-sans text-[11px] font-bold uppercase tracking-wider text-stone-400">
+            ${item.category === 'philosopher' ? 'iii) Authoritative Source' : 'Authoritative Source'}
+          </h4>
+          <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer"
+             class="mt-1.5 inline-flex items-center gap-1.5 rounded-lg bg-stone-900 px-4 py-2 text-xs font-semibold text-white hover:bg-stone-700 transition">
+            ${item.sourceLabel}
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+      `;
+
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    // Close Modal
+    function closeModal() {
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // Event Listeners
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-overlay') closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Category Filter Buttons
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.classList.remove('bg-stone-800', 'border-stone-800', 'text-white');
+          b.classList.add('bg-white', 'border-stone-300', 'text-stone-700');
+        });
+        btn.classList.remove('bg-white', 'border-stone-300', 'text-stone-700');
+        btn.classList.add('bg-stone-800', 'border-stone-800', 'text-white');
+        renderTimeline();
+      });
+    });
+
+    // Initialize
+    renderTimeline();
+  </script>
+</body>
+</html>
